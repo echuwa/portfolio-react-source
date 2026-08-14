@@ -21,6 +21,13 @@ export const projects = [
       "Dynamic Fee Engine & OAuth2 Token Validation",
       "PostgreSQL Database with automated schema migrations"
     ],
+    codeSnippet: `// Express.js OAuth 2.0 SSE Token Revocation Broadcast
+app.post('/api/auth/logout-all', verifyJWT, async (req, res) => {
+  const { userId } = req.user;
+  await redisClient.sadd(\`revoked_users\`, userId);
+  sseClients.broadcast(userId, { event: 'GLOBAL_LOGOUT', timestamp: Date.now() });
+  return res.json({ status: 'SUCCESS', message: 'Terminated sessions across all 6 microservices' });
+});`,
     image: "assets/sso_preview.png",
     badge: "FYP 2026",
     badgeColor: "blue",
@@ -41,6 +48,14 @@ export const projects = [
       "Automated PDF & Excel Revenue Report Generators",
       "Deployed & Optimized on Live cPanel Production Environment"
     ],
+    codeSnippet: `# Celery Background Task: Auto-Release Expired Room Holds
+@shared_task
+def auto_release_expired_holds():
+    expired_time = timezone.now() - timedelta(minutes=30)
+    holds = BookingHold.objects.filter(status='PENDING', created_at__lte=expired_time)
+    count = holds.update(status='EXPIRED')
+    logger.info(f"Released {count} expired room holds automatically.")
+    return count`,
     image: "assets/2jem_be_preview.png",
     badge: "LIVE PRODUCTION",
     badgeColor: "green",
@@ -61,6 +76,17 @@ export const projects = [
       "Interactive Swiper.js Category & Gallery Sliders",
       "Optimized Mobile Touch UX & Quick Booking Drawer"
     ],
+    codeSnippet: `<!-- Swiper.js Gallery Initialization for 2Jem Luxury Suites -->
+<div className="swiper room-gallery-slider">
+  <div className="swiper-wrapper">
+    {% for photo in room.photos.all %}
+      <div className="swiper-slide rounded-2xl overflow-hidden">
+        <img src="{{ photo.image.url }}" alt="{{ room.title }}" className="w-full h-80 object-cover" />
+      </div>
+    {% endfor %}
+  </div>
+  <div className="swiper-pagination"></div>
+</div>`,
     image: "assets/2jem_fe_preview.png",
     badge: "LIVE PRODUCTION",
     badgeColor: "green",
@@ -81,6 +107,13 @@ export const projects = [
       "Dockerized Setup with PostgreSQL Database",
       "ReportLab Automated PDF Report Card Generator"
     ],
+    codeSnippet: `# NECTA Grade Calculation & Division Computation Engine
+def calculate_necta_grade(marks):
+    if marks >= 75: return ('A', 1, 'EXCELLENT')
+    elif marks >= 65: return ('B', 2, 'VERY GOOD')
+    elif marks >= 45: return ('C', 3, 'GOOD')
+    elif marks >= 30: return ('D', 4, 'SATISFACTORY')
+    else: return ('F', 5, 'FAIL')`,
     image: "assets/jmerlin_be_preview.png",
     badge: "School System",
     badgeColor: "purple",
@@ -101,6 +134,16 @@ export const projects = [
       "Role-Adaptive Layout for Teachers vs Administrators",
       "Responsive Mobile-Friendly School Management Dashboard"
     ],
+    codeSnippet: `// Recharts Exam Analytics Performance Chart
+<ResponsiveContainer width="100%" height={300}>
+  <BarChart data={academicAnalytics}>
+    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+    <XAxis dataKey="subject" stroke="#64748b" />
+    <YAxis stroke="#64748b" />
+    <Tooltip content={<CustomTooltip />} />
+    <Bar dataKey="passRate" fill="#4f9eff" radius={[6, 6, 0, 0]} />
+  </BarChart>
+</ResponsiveContainer>`,
     image: "assets/jmerlin_fe_preview.png",
     badge: "School System",
     badgeColor: "purple",
@@ -121,6 +164,15 @@ export const projects = [
       "Top-5 Class Predictions with Interactive Confidence Bars",
       "LAN Access & Admin Security Audit Panel"
     ],
+    codeSnippet: `# ONNX Quantized Model Execution on CPU (~10ms)
+session = ort.InferenceSession("mobilenet_v2_quant.onnx", providers=['CPUExecutionProvider'])
+input_name = session.get_inputs()[0].name
+output_name = session.get_outputs()[0].name
+
+def predict_offline(img_tensor):
+    outputs = session.run([output_name], {input_name: img_tensor})
+    probabilities = scipy.special.softmax(outputs[0][0])
+    return get_top5_classes(probabilities)`,
     image: "assets/edge_ai_preview.png",
     badge: "EDGE AI / ML",
     badgeColor: "orange",
@@ -141,6 +193,15 @@ export const projects = [
       "Interactive Quiz Modules & Gamified Leaderboard",
       "Bilingual Swahili & English Accessibility"
     ],
+    codeSnippet: `// WhatsApp Business API Webhook Listener & Message Processor
+@csrf_exempt
+def whatsapp_webhook(request):
+    if request.method == 'POST':
+        payload = json.loads(request.body.decode('utf-8'))
+        message_data = parse_incoming_wa_message(payload)
+        response_text = ai_patriot_engine.generate_reply(message_data['text'])
+        send_wa_template_message(to=message_data['from'], text=response_text)
+        return HttpResponse("EVENT_RECEIVED", status=200)`,
     image: "assets/tanzania_preview.png",
     badge: "Civic AI Tech",
     badgeColor: "yellow",

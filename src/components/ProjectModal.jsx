@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Layers } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Layers, Code, Sparkles } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 const ProjectModal = ({ project, onClose }) => {
+  const [activeTab, setActiveTab] = useState('overview');
+
   if (!project) return null;
 
   const badgeColors = {
@@ -22,7 +25,7 @@ const ProjectModal = ({ project, onClose }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#050c1a]/80 backdrop-blur-md"
+          className="fixed inset-0 bg-[#050c1a]/85 backdrop-blur-md"
         />
 
         {/* Modal Window */}
@@ -36,13 +39,13 @@ const ProjectModal = ({ project, onClose }) => {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#050c1a]/60 text-[#e8edf5] hover:bg-[#4f9eff] hover:text-white transition-colors"
+            className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#050c1a]/70 text-[#e8edf5] hover:bg-[#4f9eff] hover:text-white transition-colors"
           >
             <X size={20} />
           </button>
 
           {/* Image Banner */}
-          <div className="relative w-full h-56 sm:h-72 bg-[#0a1122]">
+          <div className="relative w-full h-52 sm:h-64 bg-[#0a1122]">
             <img
               src={project.image}
               alt={project.title}
@@ -54,36 +57,68 @@ const ProjectModal = ({ project, onClose }) => {
               <span className={`px-3 py-1 rounded-full text-xs font-bold border ${badgeColors[project.badgeColor]}`}>
                 {project.badge}
               </span>
-              <span className="text-xs font-mono text-[#6b7fa3] bg-[#050c1a]/70 px-3 py-1 rounded-full border border-[rgba(79,158,255,0.15)]">
-                {project.category}
-              </span>
+              
+              {/* Tab Selector inside Modal */}
+              <div className="flex gap-1.5 bg-[#050c1a]/80 p-1 rounded-xl border border-[rgba(79,158,255,0.2)] backdrop-blur-md">
+                <button
+                  onClick={() => setActiveTab('overview')}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 ${
+                    activeTab === 'overview' ? 'bg-[#4f9eff] text-white' : 'text-[#6b7fa3] hover:text-[#e8edf5]'
+                  }`}
+                >
+                  <Layers size={13} /> Overview
+                </button>
+                {project.codeSnippet && (
+                  <button
+                    onClick={() => setActiveTab('code')}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 ${
+                      activeTab === 'code' ? 'bg-[#c9a96e] text-[#050c1a]' : 'text-[#6b7fa3] hover:text-[#e8edf5]'
+                    }`}
+                  >
+                    <Code size={13} /> Code Snippet
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* Modal Content Body */}
+          {/* Modal Body */}
           <div className="p-6 sm:p-8">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#e8edf5] mb-3">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#e8edf5] mb-2">
               {project.title}
             </h3>
 
-            <p className="text-[#6b7fa3] text-sm sm:text-base leading-relaxed mb-6">
-              {project.fullDescription || project.description}
-            </p>
+            {activeTab === 'overview' ? (
+              <>
+                <p className="text-[#6b7fa3] text-sm sm:text-base leading-relaxed mb-6">
+                  {project.fullDescription || project.description}
+                </p>
 
-            {/* Architecture Highlights */}
-            {project.features && (
+                {/* Architecture Highlights */}
+                {project.features && (
+                  <div className="mb-6">
+                    <h4 className="text-xs uppercase tracking-widest text-[#c9a96e] font-bold mb-3 flex items-center gap-2">
+                      <Sparkles size={16} /> Key Technical Highlights
+                    </h4>
+                    <ul className="space-y-2">
+                      {project.features.map((feat, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#e8edf5]">
+                          <CheckCircle2 size={16} className="text-[#10b981] shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            ) : (
               <div className="mb-6">
                 <h4 className="text-xs uppercase tracking-widest text-[#c9a96e] font-bold mb-3 flex items-center gap-2">
-                  <Layers size={16} /> Key Technical Highlights
+                  <Code size={16} /> Production Architecture Snippet
                 </h4>
-                <ul className="space-y-2">
-                  {project.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#e8edf5]">
-                      <CheckCircle2 size={16} className="text-[#10b981] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-4 rounded-2xl bg-[#050c1a] border border-[rgba(79,158,255,0.2)] font-mono text-xs text-[#a78bfa] overflow-x-auto leading-relaxed shadow-inner">
+                  <pre>{project.codeSnippet}</pre>
+                </div>
               </div>
             )}
 
