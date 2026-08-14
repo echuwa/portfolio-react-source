@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Layers, Code, Sparkles } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Layers, Code, Sparkles, Maximize2 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 const ProjectModal = ({ project, onClose }) => {
   const [activeTab, setActiveTab] = useState('overview');
+  const [fullscreenImage, setFullscreenImage] = useState(false);
 
   if (!project) return null;
 
@@ -18,50 +19,82 @@ const ProjectModal = ({ project, onClose }) => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      {/* Lightbox Fullscreen Image View */}
+      {fullscreenImage && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setFullscreenImage(false)}
+          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 cursor-zoom-out"
+        >
+          <button
+            onClick={() => setFullscreenImage(false)}
+            className="absolute top-6 right-6 p-3 rounded-full bg-[#0d1f38] text-white hover:bg-[#4f9eff] transition-colors"
+          >
+            <X size={24} />
+          </button>
+          <img
+            src={project.image}
+            alt={project.title}
+            className="max-w-full max-h-[92vh] object-contain rounded-xl shadow-2xl border border-[rgba(79,158,255,0.3)]"
+          />
+        </motion.div>
+      )}
+
+      {/* Main Modal Overlay */}
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         {/* Backdrop Click to Close */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#050c1a]/85 backdrop-blur-md"
+          className="fixed inset-0 bg-[#050c1a]/90 backdrop-blur-md"
         />
 
-        {/* Modal Window */}
+        {/* Modal Window Container */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-2xl bg-[#0d1f38] border border-[rgba(79,158,255,0.25)] rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.8)] overflow-hidden z-10 my-8"
+          className="relative w-full max-w-3xl max-h-[90vh] bg-[#0d1f38] border border-[rgba(79,158,255,0.25)] rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.9)] overflow-y-auto z-10 my-auto flex flex-col"
         >
-          {/* Close Button */}
+          {/* Sticky Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#050c1a]/70 text-[#e8edf5] hover:bg-[#4f9eff] hover:text-white transition-colors"
+            className="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-[#050c1a]/80 text-[#e8edf5] hover:bg-[#4f9eff] hover:text-white transition-colors border border-[rgba(79,158,255,0.2)] backdrop-blur-md shadow-lg"
           >
             <X size={20} />
           </button>
 
-          {/* Image Banner */}
-          <div className="relative w-full h-52 sm:h-64 bg-[#0a1122]">
+          {/* Uncropped Full Screenshot Area */}
+          <div
+            className="relative w-full bg-[#050c1a] border-b border-[rgba(79,158,255,0.15)] p-3 sm:p-6 flex flex-col items-center justify-center group/img cursor-zoom-in min-h-[220px]"
+            onClick={() => setFullscreenImage(true)}
+          >
             <img
               src={project.image}
               alt={project.title}
-              className="w-full h-full object-cover"
+              className="w-full max-h-[360px] sm:max-h-[440px] object-contain rounded-2xl shadow-xl transition-transform duration-300 group-hover/img:scale-[1.01]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f38] via-transparent to-transparent" />
             
-            <div className="absolute bottom-4 left-6 right-6 flex flex-wrap items-center justify-between gap-2">
+            {/* Click to Zoom Badge */}
+            <div className="absolute top-4 left-4 bg-[#0d1f38]/90 text-[#4f9eff] text-xs font-bold px-3 py-1.5 rounded-full border border-[#4f9eff]/30 backdrop-blur-md flex items-center gap-1.5 shadow-md">
+              <Maximize2 size={13} />
+              <span>Tap to Enlarge Fullscreen</span>
+            </div>
+
+            {/* Badges & Tab Selector */}
+            <div className="w-full flex flex-wrap items-center justify-between gap-2 mt-4 pt-2">
               <span className={`px-3 py-1 rounded-full text-xs font-bold border ${badgeColors[project.badgeColor]}`}>
                 {project.badge}
               </span>
-              
-              {/* Tab Selector inside Modal */}
-              <div className="flex gap-1.5 bg-[#050c1a]/80 p-1 rounded-xl border border-[rgba(79,158,255,0.2)] backdrop-blur-md">
+
+              <div className="flex gap-1.5 bg-[#0d1f38] p-1 rounded-xl border border-[rgba(79,158,255,0.2)]">
                 <button
-                  onClick={() => setActiveTab('overview')}
+                  onClick={(e) => { e.stopPropagation(); setActiveTab('overview'); }}
                   className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 ${
                     activeTab === 'overview' ? 'bg-[#4f9eff] text-white' : 'text-[#6b7fa3] hover:text-[#e8edf5]'
                   }`}
@@ -70,7 +103,7 @@ const ProjectModal = ({ project, onClose }) => {
                 </button>
                 {project.codeSnippet && (
                   <button
-                    onClick={() => setActiveTab('code')}
+                    onClick={(e) => { e.stopPropagation(); setActiveTab('code'); }}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 ${
                       activeTab === 'code' ? 'bg-[#c9a96e] text-[#050c1a]' : 'text-[#6b7fa3] hover:text-[#e8edf5]'
                     }`}
@@ -83,8 +116,8 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
 
           {/* Modal Body */}
-          <div className="p-6 sm:p-8">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#e8edf5] mb-2">
+          <div className="p-6 sm:p-8 flex-1">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#e8edf5] mb-3">
               {project.title}
             </h3>
 
@@ -100,7 +133,7 @@ const ProjectModal = ({ project, onClose }) => {
                     <h4 className="text-xs uppercase tracking-widest text-[#c9a96e] font-bold mb-3 flex items-center gap-2">
                       <Sparkles size={16} /> Key Technical Highlights
                     </h4>
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {project.features.map((feat, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#e8edf5]">
                           <CheckCircle2 size={16} className="text-[#10b981] shrink-0 mt-0.5" />
@@ -145,7 +178,7 @@ const ProjectModal = ({ project, onClose }) => {
                 href={project.codeLink}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 min-w-[140px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#4f9eff] to-[#3b82f6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(79,158,255,0.3)] hover:shadow-[0_6px_25px_rgba(79,158,255,0.5)] transition-all"
+                className="flex-1 min-w-[140px] px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#4f9eff] to-[#3b82f6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(79,158,255,0.3)] hover:shadow-[0_6px_25px_rgba(79,158,255,0.5)] transition-all"
               >
                 <FaGithub size={18} />
                 <span>Explore Showcase Code</span>
@@ -156,7 +189,7 @@ const ProjectModal = ({ project, onClose }) => {
                   href={project.liveLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 min-w-[140px] px-6 py-3 rounded-xl bg-[#10b981] text-[#050c1a] font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(16,185,129,0.3)] hover:shadow-[0_6px_25px_rgba(16,185,129,0.5)] transition-all"
+                  className="flex-1 min-w-[140px] px-6 py-3.5 rounded-xl bg-[#10b981] text-[#050c1a] font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(16,185,129,0.3)] hover:shadow-[0_6px_25px_rgba(16,185,129,0.5)] transition-all"
                 >
                   <ExternalLink size={18} />
                   <span>Visit Live Website</span>
