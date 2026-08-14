@@ -12,6 +12,7 @@ export const projects = [
     category: "Full-Stack",
     title: "UDOM SSO 2026 Ecosystem",
     shortDescription: "Enterprise microservices Single Sign-On for UDOM. 6 interconnected services with JWT/OAuth 2.0 and automated identity sync.",
+    description: "Enterprise microservices Single Sign-On for UDOM. 6 interconnected services with JWT/OAuth 2.0 and automated identity sync.",
     fullDescription: "Architected a high-availability microservices identity ecosystem for the University of Dodoma. Features automated student sync from academic databases, JWT/OAuth 2.0 token security, real-time Server-Sent Events (SSE) single logout across all student modules, and dynamic fee computation rules.",
     tags: ["Node.js", "Express", "React", "PostgreSQL", "JWT", "OAuth2"],
     features: [
@@ -72,7 +73,7 @@ export const projects = [
     category: "Backend & APIs",
     title: "J.Merlin School — Backend",
     description: "Full-featured Django REST API for John Merlin Secondary School. Modules: Admissions, Students, Exams, Master Sheets, Fee Collection, Attendance, PDF/Excel Reports, and Role-Based Access Control.",
-    fullDescription: "Comprehensive school management REST API. Handles student admissions, faculty workloads, exam master sheets, grade calculation based on NECTA standards, fee tracking, and automated PDF report card generation.",
+    fullDescription: "Comprehensive school management REST API built with Django REST Framework. Handles student admissions, faculty workloads, exam master sheets, grade calculation based on NECTA standards, fee tracking, and automated PDF report card generation.",
     tags: ["Django", "DRF", "Docker", "PostgreSQL", "ReportLab"],
     features: [
       "Automated NECTA Grade Calculation & Master Sheet Generator",
@@ -92,7 +93,7 @@ export const projects = [
     category: "Frontend UI",
     title: "J.Merlin School — Frontend",
     description: "React 18 + Vite role-adaptive school dashboard. Animated KPI counters, spreadsheet-style master sheet for exam results, drag-and-drop timetable builder, and Tanzania O-Level grading system.",
-    fullDescription: "Modern React 18 admin and teacher portal. Includes interactive data tables for student records, Recharts graphical analytics for pass rates, drag-and-drop class scheduling, and role-adaptive sidebars.",
+    fullDescription: "Modern React 18 admin and teacher portal for John Merlin Secondary School. Includes interactive data tables for student records, Recharts graphical analytics for pass rates, drag-and-drop class scheduling, and role-adaptive sidebars.",
     tags: ["React 18", "Vite", "Tailwind", "Recharts", "Axios"],
     features: [
       "Spreadsheet-style Master Sheet for Rapid Marks Entry",
@@ -130,21 +131,21 @@ export const projects = [
   {
     id: 7,
     category: "Full-Stack",
-    title: "Tanzania Digital Services Portal",
-    description: "Civic technology platform connecting Tanzanian citizens to government services. Swahili-first, offline-first design philosophy. Document requests, application tracking, SMS/email notifications.",
-    fullDescription: "Bilingual (Swahili & English) digital public service portal engineered to streamline citizen interactions with municipal services. Features SMS status notifications via Twilio, digital document verification, and low-data mobile UI.",
-    tags: ["Django", "React", "Redux", "PostgreSQL", "Twilio"],
+    title: "Muungano Wetu AI",
+    description: "Civic engagement platform & WhatsApp AI Business bot system with real-time analytics, quizzes, daily stories, channel distribution stats, and leaderboards.",
+    fullDescription: "Interactive civic technology & conversational AI analytics platform. Integrates WhatsApp Business API and SMS messaging channels with daily story feeds, trivia quizzes, participant leaderboards, and administrative broadcast controls.",
+    tags: ["React", "Django", "WhatsApp API", "SMS", "PostgreSQL"],
     features: [
-      "Bilingual Swahili/English Accessibility",
-      "SMS Application Status Updates via Twilio",
-      "Secure Digital Document Tracking System",
-      "Optimized for Low-Bandwidth Mobile Networks"
+      "WhatsApp & SMS Multi-Channel Broadcast Engine",
+      "Real-Time System Overview & Engagement Analytics",
+      "Interactive Quiz Modules & Gamified Leaderboard",
+      "Bilingual Swahili & English Accessibility"
     ],
     image: "assets/tanzania_preview.png",
-    badge: "Civic Tech",
+    badge: "Civic AI Tech",
     badgeColor: "yellow",
     codeLink: "https://github.com/echuwa/Tanzania-showcase",
     liveLink: null,
-    featured: false,
+    featured: true,
   }
 ];
