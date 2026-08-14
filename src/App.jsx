@@ -5,10 +5,11 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import FloatingMobileBar from './components/FloatingMobileBar';
 
 function App() {
   return (
-    <>
+    <div className="min-h-screen bg-[#050c1a] text-[#e8edf5] selection:bg-[#4f9eff] selection:text-white pb-16 md:pb-0">
       <Navbar />
       <Hero />
       <About />
@@ -16,7 +17,8 @@ function App() {
       <Skills />
       <Contact />
       <Footer />
-    </>
+      <FloatingMobileBar />
+    </div>
   );
 }
 
