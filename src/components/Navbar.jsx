@@ -15,6 +15,7 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
+    { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
@@ -33,16 +34,8 @@ const Navbar = () => {
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between">
         
-        {/* Full Name Developer Logo */}
-        <a href="#home" className="group text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-1 text-[#e8edf5]">
-          <span className="text-[#4f9eff] font-mono group-hover:-translate-x-0.5 transition-transform">&lt;</span>
-          <span>Emmanuel</span>
-          <span className="gradient-text">Chuwa</span>
-          <span className="text-[#4f9eff] font-mono group-hover:translate-x-0.5 transition-transform">/&gt;</span>
-        </a>
-
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-7">
+        {/* Navigation Links */}
+        <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a
@@ -67,13 +60,17 @@ const Navbar = () => {
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden p-2 rounded-xl bg-[#0d1f38] border border-[rgba(79,158,255,0.2)] text-[#e8edf5]"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Toggle */}
+        <div className="md:hidden flex items-center justify-between w-full">
+          <span className="text-sm font-bold text-[#6b7fa3]">Portfolio Menu</span>
+          <button
+            className="p-2 rounded-xl bg-[#0d1f38] border border-[rgba(79,158,255,0.2)] text-[#e8edf5]"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
       </div>
 
       {/* Mobile Drawer */}
