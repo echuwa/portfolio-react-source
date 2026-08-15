@@ -1,5 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import StatusTicker from './components/StatusTicker';
+import DeveloperTerminal from './components/DeveloperTerminal';
 import About from './components/About';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
@@ -13,7 +15,9 @@ function App() {
     <div className="min-h-screen bg-[#050c1a] text-[#e8edf5] selection:bg-[#4f9eff] selection:text-white pb-16 md:pb-0">
       <Navbar />
       <Hero />
+      <StatusTicker />
       <About />
+      <DeveloperTerminal />
       <Projects />
       <Skills />
       <Experience />
