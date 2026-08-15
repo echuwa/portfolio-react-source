@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, Cpu, ShieldCheck, Sparkles, Download, Phone } from 'lucide-react';
+import { ArrowRight, Code2, Cpu, ShieldCheck, Sparkles, Download, Server } from 'lucide-react';
 
 const Hero = () => {
   const canvasRef = useRef(null);
@@ -106,7 +106,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-[#6b7fa3] text-sm sm:text-base leading-relaxed max-w-[540px] mb-8"
             >
-              BSc Software Engineering student at the University of Dodoma (UDOM, 2026). Architecting production-grade Django web apps, microservices SSO platforms, and high-performance offline Edge AI.
+              BSc Software Engineering student at the University of Dodoma (UDOM, 2026). Architecting production-grade Django & Spring Boot backend web apps, microservices SSO platforms, and high-performance offline Edge AI.
             </motion.p>
 
             {/* Action Buttons */}
@@ -139,9 +139,9 @@ const Hero = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="flex flex-wrap justify-center lg:justify-start gap-2 max-w-[500px]"
+              className="flex flex-wrap justify-center lg:justify-start gap-2 max-w-[540px]"
             >
-              {['Django 5', 'React 18', 'Python', 'Node.js', 'PostgreSQL', 'ONNX AI', 'Celery/Redis'].map((tech) => (
+              {['Django 5', 'Spring Boot', 'React 18', 'Python', 'Node.js', 'PostgreSQL', 'ONNX AI'].map((tech) => (
                 <span
                   key={tech}
                   className="px-3 py-1 rounded-lg bg-[#0d1f38]/90 border border-[rgba(79,158,255,0.15)] text-[#6b7fa3] text-xs font-mono hover:text-[#4f9eff] hover:border-[#4f9eff]/40 transition-colors"
@@ -185,16 +185,25 @@ const Hero = () => {
               <motion.div
                 animate={{ y: [-8, 8, -8] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-3 left-2 sm:-left-4 px-3.5 py-2 rounded-xl bg-[#0d1f38]/90 border border-[#4f9eff]/40 text-xs font-bold text-[#e8edf5] shadow-xl backdrop-blur-md flex items-center gap-2"
+                className="absolute -top-3 left-2 sm:-left-4 px-3 py-1.5 rounded-xl bg-[#0d1f38]/90 border border-[#4f9eff]/40 text-xs font-bold text-[#e8edf5] shadow-xl backdrop-blur-md flex items-center gap-1.5"
               >
                 <span className="p-1 rounded-md bg-[#4f9eff]/20 text-[#4f9eff]"><ShieldCheck size={14} /></span>
                 <span>SSO & Security</span>
               </motion.div>
 
               <motion.div
+                animate={{ y: [6, -6, 6] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                className="absolute -top-3 right-2 sm:-right-4 px-3 py-1.5 rounded-xl bg-[#0d1f38]/90 border border-[#fb923c]/40 text-xs font-bold text-[#fb923c] shadow-xl backdrop-blur-md flex items-center gap-1.5"
+              >
+                <span className="p-1 rounded-md bg-[#fb923c]/20 text-[#fb923c]"><Server size={14} /></span>
+                <span>Spring Boot</span>
+              </motion.div>
+
+              <motion.div
                 animate={{ y: [8, -8, 8] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-2 -right-2 sm:-right-6 px-3.5 py-2 rounded-xl bg-[#0d1f38]/90 border border-[#c9a96e]/40 text-xs font-bold text-[#e8edf5] shadow-xl backdrop-blur-md flex items-center gap-2"
+                className="absolute bottom-2 -right-2 sm:-right-6 px-3 py-1.5 rounded-xl bg-[#0d1f38]/90 border border-[#c9a96e]/40 text-xs font-bold text-[#e8edf5] shadow-xl backdrop-blur-md flex items-center gap-1.5"
               >
                 <span className="p-1 rounded-md bg-[#c9a96e]/20 text-[#c9a96e]"><Sparkles size={14} /></span>
                 <span>Django & React</span>

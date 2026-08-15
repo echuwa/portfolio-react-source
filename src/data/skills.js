@@ -1,7 +1,7 @@
 export const skills = [
   {
     category: "Backend",
-    items: ["Django 5", "Node.js", "Express.js", "Python 3.10+", "REST APIs", "Celery"]
+    items: ["Django 5", "Python 3.10+", "Java & Spring Boot", "Node.js", "Express.js", "REST APIs", "Celery"]
   },
   {
     category: "Frontend",
