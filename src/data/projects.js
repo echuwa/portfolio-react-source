@@ -56,10 +56,11 @@ def auto_release_expired_holds():
     count = holds.update(status='EXPIRED')
     logger.info(f"Released {count} expired room holds automatically.")
     return count`,
-    image: "assets/2jem_be_preview.png",
+    image: "assets/jmerlin_be_preview.png",
     badge: "LIVE PRODUCTION",
     badgeColor: "green",
-    codeLink: "https://github.com/echuwa/2Jem_BE-showcase",
+    codeLink: null,
+    customCodeText: "View Architecture Specs",
     liveLink: "https://jemapartments.co.tz",
     featured: true,
   },
@@ -87,10 +88,11 @@ def auto_release_expired_holds():
   </div>
   <div className="swiper-pagination"></div>
 </div>`,
-    image: "assets/2jem_fe_preview.png",
+    image: "assets/jmerlin_fe_preview.png",
     badge: "LIVE PRODUCTION",
     badgeColor: "green",
-    codeLink: "https://github.com/echuwa/2Jem_FE-showcase",
+    codeLink: null,
+    customCodeText: "View Architecture Specs",
     liveLink: "https://jemapartments.co.tz",
     featured: true,
   },

@@ -174,15 +174,22 @@ const ProjectModal = ({ project, onClose }) => {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[rgba(79,158,255,0.15)]">
-              <a
-                href={project.codeLink}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 min-w-[140px] px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#4f9eff] to-[#3b82f6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(79,158,255,0.3)] hover:shadow-[0_6px_25px_rgba(79,158,255,0.5)] transition-all"
-              >
-                <FaGithub size={18} />
-                <span>Explore Showcase Code</span>
-              </a>
+              {project.codeLink ? (
+                <a
+                  href={project.codeLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 min-w-[140px] px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#4f9eff] to-[#3b82f6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(79,158,255,0.3)] hover:shadow-[0_6px_25px_rgba(79,158,255,0.5)] transition-all"
+                >
+                  <FaGithub size={18} />
+                  <span>Explore Showcase Code</span>
+                </a>
+              ) : (
+                <div className="flex-1 min-w-[140px] px-6 py-3.5 rounded-xl bg-[#c9a96e]/15 border border-[#c9a96e]/30 text-[#c9a96e] font-bold text-sm flex items-center justify-center gap-2">
+                  <Layers size={18} />
+                  <span>Architecture Specs (Production System)</span>
+                </div>
+              )}
 
               {project.liveLink && (
                 <a

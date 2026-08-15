@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Eye, Sparkles } from 'lucide-react';
+import { ExternalLink, Eye, Sparkles, Layers } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 const ProjectCard = ({ project, index, onSelect }) => {
@@ -87,16 +87,26 @@ const ProjectCard = ({ project, index, onSelect }) => {
 
         {/* Buttons */}
         <div className="flex items-center gap-2.5 mt-auto pt-4 border-t border-[rgba(79,158,255,0.1)]">
-          <a
-            href={project.codeLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="flex-1 py-2 px-3 rounded-xl bg-[rgba(79,158,255,0.12)] border border-[#4f9eff]/40 text-[#4f9eff] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#4f9eff] hover:text-white transition-colors"
-          >
-            <FaGithub size={14} />
-            <span>Code</span>
-          </a>
+          {project.codeLink ? (
+            <a
+              href={project.codeLink}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 py-2 px-3 rounded-xl bg-[rgba(79,158,255,0.12)] border border-[#4f9eff]/40 text-[#4f9eff] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#4f9eff] hover:text-white transition-colors"
+            >
+              <FaGithub size={14} />
+              <span>Code</span>
+            </a>
+          ) : (
+            <button
+              onClick={(e) => { e.stopPropagation(); onSelect(project); }}
+              className="flex-1 py-2 px-3 rounded-xl bg-[#c9a96e]/15 border border-[#c9a96e]/40 text-[#c9a96e] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#c9a96e] hover:text-[#050c1a] transition-colors"
+            >
+              <Layers size={14} />
+              <span>Architecture Specs</span>
+            </button>
+          )}
 
           {project.liveLink && (
             <a
@@ -107,7 +117,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
               className="flex-1 py-2 px-3 rounded-xl bg-[#10b981]/15 border border-[#10b981]/40 text-[#10b981] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#10b981] hover:text-[#050c1a] transition-colors"
             >
               <ExternalLink size={14} />
-              <span>Live</span>
+              <span>Live Site</span>
             </a>
           )}
         </div>
