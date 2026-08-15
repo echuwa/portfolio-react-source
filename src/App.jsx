@@ -1,8 +1,9 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatusTicker from './components/StatusTicker';
-import DeveloperTerminal from './components/DeveloperTerminal';
 import About from './components/About';
+import Services from './components/Services';
+import DeveloperTerminal from './components/DeveloperTerminal';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
@@ -17,6 +18,7 @@ function App() {
       <Hero />
       <StatusTicker />
       <About />
+      <Services />
       <DeveloperTerminal />
       <Projects />
       <Skills />

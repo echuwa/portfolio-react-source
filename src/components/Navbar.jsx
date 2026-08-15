@@ -17,6 +17,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
+    { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Experience', href: '#experience' },
@@ -58,7 +59,7 @@ const Navbar = () => {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between">
         
         {/* Navigation Links */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-7">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a
