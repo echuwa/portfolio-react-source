@@ -5,27 +5,53 @@ const Experience = () => {
   const experiences = [
     {
       type: "work",
+      role: "IT Department / AUTIN Team Attachment",
+      organization: "Huawei DSM Field Attachment",
+      period: "2024 - 2025",
+      location: "Dar es Salaam, Tanzania",
+      description: "Contributed to IT operational automation workflows, network deployments, and enterprise infrastructure management within Huawei AUTIN team.",
+      highlights: [
+        "Automated IT operational workflows reducing manual tasks and boosting team efficiency.",
+        "Managed enterprise IT infrastructure and supported network & software deployment across enterprise users.",
+        "Collaborated with technical teams to troubleshoot network infrastructure and produced progress documentation."
+      ]
+    },
+    {
+      type: "work",
+      role: "IT Networking Attachment",
+      organization: "TANESCO DSM Field Attachment",
+      period: "2023 - 2024",
+      location: "Dar es Salaam, Tanzania",
+      description: "Engineered and maintained internal LAN/WAN network infrastructure, active equipment, and structured cabling across designated points.",
+      highlights: [
+        "Installed and configured routers, switches, and wireless access points for expanded network coverage.",
+        "Diagnosed and resolved LAN/WAN faults minimizing network downtime and keeping service continuity.",
+        "Executed structured cabling, cable management, IP address planning, and subnetting for scalable addressing."
+      ]
+    },
+    {
+      type: "work",
       role: "Lead Full-Stack Developer",
       organization: "2Jem Apartments (PMS System)",
       period: "2024 - Present",
       location: "Dodoma, Tanzania",
       description: "Designed, engineered, and deployed the production Property Management System powering jemapartments.co.tz.",
       highlights: [
-        "Built Django 5 backend with Celery + Redis for automated hold cancellation & cron tasks.",
-        "Created multi-role RBAC for Manager, Receptionist, Cashier & Housekeepers.",
-        "Deployed on live cPanel Linux hosting with custom domain & SSL."
+        "Built Django 5 backend with REST API and HTML5/CSS3/JS custom frontend.",
+        "Created multi-role RBAC for Manager, Receptionist, Cashier & Housekeepers with Celery auto-release holds.",
+        "Deployed on live cPanel Linux hosting with domain & SSL configuration."
       ]
     },
     {
       type: "project",
       role: "Enterprise Systems Architect",
-      organization: "University of Dodoma (UDOM SSO 2026)",
+      organization: "UDOM Single Sign-On (SSO) System",
       period: "2024 - 2026",
       location: "Dodoma, Tanzania",
-      description: "Architected university-wide microservices identity platform for final year project.",
+      description: "Architected centralized university-wide identity & authentication platform integrating 4 UDOM subsystems.",
       highlights: [
-        "Engineered 6 microservices (Auth, Student, Finance, Admin, Audit, Notification).",
-        "Implemented OAuth 2.0 / JWT security and SSE real-time global logout broadcast."
+        "Built Node.js/Express & React SSO server integrating Student Records, IPT, LMS, and E-Classroom.",
+        "Implemented OAuth 2.0, OpenID Connect, and JWT role-based access control with PostgreSQL schema."
       ]
     },
     {
@@ -36,8 +62,8 @@ const Experience = () => {
       location: "Dodoma, Tanzania",
       description: "Specializing in Distributed Systems, Network Engineering, Machine Learning, and Web Architecture.",
       highlights: [
-        "Key coursework: Operating Systems, Database Management, Computer Networks, Software Design Patterns.",
-        "Active contributor to software engineering showcases and AI research projects."
+        "Coursework: Operating Systems, Database Management, Computer Networks, AI & Big Data Analytics.",
+        "Delivered production full-stack systems and specialized in network/cloud infrastructure."
       ]
     }
   ];
