@@ -56,7 +56,7 @@ def auto_release_expired_holds():
     count = holds.update(status='EXPIRED')
     logger.info(f"Released {count} expired room holds automatically.")
     return count`,
-    image: "assets/jmerlin_be_preview.png",
+    image: "assets/2jem_be_preview.png",
     badge: "LIVE PRODUCTION",
     badgeColor: "green",
     codeLink: null,
@@ -88,7 +88,7 @@ def auto_release_expired_holds():
   </div>
   <div className="swiper-pagination"></div>
 </div>`,
-    image: "assets/jmerlin_fe_preview.png",
+    image: "assets/2jem_fe_preview.png",
     badge: "LIVE PRODUCTION",
     badgeColor: "green",
     codeLink: null,
