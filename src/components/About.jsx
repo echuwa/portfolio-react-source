@@ -69,7 +69,7 @@ const About = () => {
             <div className="text-2xl"><MapPin className="text-[#c9a96e]" /></div>
             <div>
               <strong className="block text-[#e8edf5]">Location</strong>
-              <span className="text-[#6b7fa3] text-sm">Dodoma / DSM, Tanzania 🇹🇿</span>
+              <span className="text-[#6b7fa3] text-sm">DSM, Tanzania 🇹🇿</span>
             </div>
           </div>
 
