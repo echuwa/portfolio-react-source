@@ -85,7 +85,11 @@ const About = () => {
             <div className="text-2xl"><Phone className="text-[#c9a96e]" /></div>
             <div>
               <strong className="block text-[#e8edf5]">Phone / WhatsApp</strong>
-              <a href="tel:0788020014" className="text-[#4f9eff] text-sm hover:underline">0788 020 014</a>
+              <div className="flex gap-2 text-sm">
+                <a href="tel:0748230014" className="text-[#4f9eff] hover:underline">0748 230 014</a>
+                <span className="text-[#6b7fa3]">/</span>
+                <a href="tel:0788020014" className="text-[#4f9eff] hover:underline">0788 020 014</a>
+              </div>
             </div>
           </div>
         </motion.div>

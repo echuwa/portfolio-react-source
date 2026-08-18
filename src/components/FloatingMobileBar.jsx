@@ -4,7 +4,7 @@ const FloatingMobileBar = () => {
   return (
     <div className="md:hidden fixed bottom-4 left-4 right-4 z-40 bg-[#0d1f38]/95 border border-[rgba(79,158,255,0.3)] rounded-2xl p-2.5 shadow-[0_10px_35px_rgba(0,0,0,0.8)] backdrop-blur-xl flex items-center justify-around">
       <a
-        href="tel:0788020014"
+        href="tel:0748230014"
         className="flex flex-col items-center gap-1 text-[#4f9eff] hover:scale-110 transition-transform active:scale-95 px-3 py-1"
       >
         <Phone size={20} />

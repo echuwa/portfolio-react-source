@@ -30,8 +30,8 @@ const Contact = () => {
     {
       icon: <Phone size={26} className="text-[#c9a96e]" />,
       label: "Call Phone",
-      value: "+255 788 020 014",
-      href: "tel:0788020014",
+      value: "+255 748 230 014 / +255 788 020 014",
+      href: "tel:0748230014",
       action: "Call Now"
     },
     {
