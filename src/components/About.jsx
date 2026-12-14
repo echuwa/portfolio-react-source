@@ -27,7 +27,7 @@ const About = () => {
         >
           <div className="text-[#6b7fa3] space-y-5 text-lg leading-relaxed">
             <p>
-              I'm a final-year Software Engineering student at the University of Dodoma (UDOM), Tanzania. I specialize in building full-stack web applications (React.js, Vue.js 3, Node.js, Django, Laravel, PHP), enterprise backend microservices, and network infrastructure.
+              A Bachelor's Degree holder in Software Engineering from the University of Dodoma (UDOM), Tanzania. I specialize in building full-stack web applications (React.js, Vue.js 3, Node.js, Django, Laravel, PHP), enterprise backend microservices, and network infrastructure.
             </p>
             <p>
               Backed by practical field exposure at <strong>Huawei DSM (AUTIN Team)</strong> and <strong>TANESCO DSM (Networking)</strong>, I've delivered real production systems — from a live property management platform serving guests at <a href="https://jemapartments.co.tz" target="_blank" rel="noreferrer" className="text-[#4f9eff] border-b border-transparent hover:border-[#4f9eff] transition-colors">jemapartments.co.tz</a>, to a university-wide SSO ecosystem handling thousands of students, to an institutional school management platform.
