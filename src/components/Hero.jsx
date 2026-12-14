@@ -106,7 +106,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-[#6b7fa3] text-sm sm:text-base leading-relaxed max-w-[540px] mb-8"
             >
-              A Bachelor's Degree holder in Software Engineering from the University of Dodoma (UDOM, 2026). Architecting production-grade Django & Spring Boot backend web apps, microservices SSO platforms, and high-performance offline Edge AI.
+              A Bachelor's Degree holder in Software Engineering from the University of Dodoma (UDOM). Architecting production-grade Django & Spring Boot backend web apps, microservices SSO platforms, and high-performance offline Edge AI.
             </motion.p>
 
             {/* Action Buttons */}
