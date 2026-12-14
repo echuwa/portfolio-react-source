@@ -27,7 +27,7 @@ const Hero = () => {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = '#4f9eff';
       ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
-      
+
       for (let i = 0; i < drops.length; i++) {
         const char = chars[Math.floor(Math.random() * chars.length)];
         ctx.fillText(char, i * fontSize, drops[i] * fontSize);
@@ -58,10 +58,10 @@ const Hero = () => {
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Text Content */}
           <div className="lg:col-span-7 flex flex-col text-center lg:text-left items-center lg:items-start">
-            
+
             {/* Status Pill */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -106,7 +106,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-[#6b7fa3] text-sm sm:text-base leading-relaxed max-w-[540px] mb-8"
             >
-              BSc Software Engineering student at the University of Dodoma (UDOM, 2026). Architecting production-grade Django & Spring Boot backend web apps, microservices SSO platforms, and high-performance offline Edge AI.
+              A Bachelor's Degree holder in Software Engineering from the University of Dodoma (UDOM, 2026). Architecting production-grade Django & Spring Boot backend web apps, microservices SSO platforms, and high-performance offline Edge AI.
             </motion.p>
 
             {/* Action Buttons */}
